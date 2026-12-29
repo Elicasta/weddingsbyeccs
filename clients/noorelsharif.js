@@ -60,6 +60,6 @@ window.CLIENT_PROPOSAL = {
     videoAddon: null,
     title: "Our starting point: Classic Collection.",
     copy:
-      "You asked for six hours of photography. These collections begin at eight hours, so Classic Collection is the closest starting point. It gives room for candid moments, the ceremony, and the reception. Full Day and Legacy are here if you want more of the day. Film stays optional."
+      "You asked for six hours of photography. These collections begin at eight hours, so Classic Collection is the closest starting point. It gives room for candid moments, the ceremony, and the reception. Full Day and Legacy are here if you want more of the day. Film stays optional. Every couple's day is different, and we love shaping coverage around what matters most to you. If 6 hours fits your day better, we're happy to talk it through. Flexible payment plans are available too, so let's hop on a quick call and plan it together."
   }
 };
