@@ -315,7 +315,7 @@ function initializeProposal(clientData) {
       link.hidden = true;
     });
 
-    setNodeText(".image-caption span:first-child", "Family · Editorial · Candid · Celebration");
+    setNodeText(".image-caption span:first-child", "Family · Editorial · Candid · Reception");
     setNodeText(".experience-heading > p", "When the wedding day arrives, you should feel confident that the photographs are taken care of.");
     setNodeText(".steps .step:first-child p", "Explore the photography options and our recommendation for your ceremony and reception.");
 

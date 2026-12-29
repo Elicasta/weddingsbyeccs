@@ -84,7 +84,7 @@ window.WEDDING_TEMPLATE = {
   videoAddons: [
     {
       id: "none",
-      numeral: "—",
+      numeral: "",
       name: "Photography Only",
       hours: "No Film Add-On",
       price: 0,
