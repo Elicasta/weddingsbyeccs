@@ -11,10 +11,39 @@ function getClientSlug() {
   const candidate = parts[0];
 
   if (!candidate || candidate === "index.html" || candidate.includes(".")) {
-    return "cristina";
+    return null;
   }
 
-  return candidate.toLowerCase().replace(/[^a-z0-9-]/g, "");
+  const slug = candidate.toLowerCase().replace(/[^a-z0-9-]/g, "");
+  return slug || null;
+}
+
+function isProposalActive(proposal) {
+  if (!proposal) return false;
+  if (proposal.archived === true) return false;
+  return proposal.active !== false;
+}
+
+function mountProposalShell() {
+  const template = document.getElementById("proposal-template");
+  if (!template) {
+    throw new Error("Proposal template failed to load.");
+  }
+  document.body.innerHTML = template.innerHTML;
+}
+
+function showLanding() {
+  document.title = "EC Creative Studios | Private Wedding Proposals";
+  document.body.innerHTML = `
+    <main class="missing-proposal" id="site-landing">
+      <div>
+        <p class="eyebrow">EC Creative Studios</p>
+        <h1>Private wedding proposals.</h1>
+        <p>This site hosts private proposal pages for booked conversations. Open the personal link you were sent, or contact the studio if you need help finding yours.</p>
+        <a class="button button-primary" href="mailto:hello@eccreativestudios.com">Contact Emma Cast Creative</a>
+      </div>
+    </main>
+  `;
 }
 
 function loadClientProposal(slug) {
@@ -326,6 +355,17 @@ function initializeProposal(clientData) {
 
 const slug = getClientSlug();
 
-loadClientProposal(slug)
-  .then(initializeProposal)
-  .catch(() => showNotFound(slug));
+if (!slug) {
+  showLanding();
+} else {
+  loadClientProposal(slug)
+    .then((clientData) => {
+      if (!isProposalActive(clientData)) {
+        showNotFound(slug);
+        return;
+      }
+      mountProposalShell();
+      initializeProposal(clientData);
+    })
+    .catch(() => showNotFound(slug));
+}

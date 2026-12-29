@@ -1,5 +1,6 @@
 window.CLIENT_PROPOSAL = {
   slug: "siana",
+  active: false,
   quoteUrl: "https://ECCreativeStudio.pixieset.com/quote/qo_FhN9Dsg8cXGag4kwQj21Net1JF41",
 
   client: {
