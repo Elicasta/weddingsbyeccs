@@ -1,5 +1,6 @@
 window.CLIENT_PROPOSAL = {
   slug: "cristymina",
+  active: true,
   photographyOnly: true,
 
   client: {

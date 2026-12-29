@@ -1,5 +1,6 @@
 window.CLIENT_PROPOSAL = {
   slug: "alexismartucci",
+  active: true,
   quoteUrl: "https://ECCreativeStudio.pixieset.com/quote/qo_czgk2I8bAZiPVgeOqXfjAApI1ZKl",
 
   client: {

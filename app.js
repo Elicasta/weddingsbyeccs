@@ -11,10 +11,48 @@ function getClientSlug() {
   const candidate = parts[0];
 
   if (!candidate || candidate === "index.html" || candidate.includes(".")) {
-    return "cristina";
+    return null;
   }
 
-  return candidate.toLowerCase().replace(/[^a-z0-9-]/g, "");
+  const slug = candidate.toLowerCase().replace(/[^a-z0-9-]/g, "");
+  return slug || null;
+}
+
+function isProposalActive(proposal) {
+  if (!proposal) return false;
+  if (proposal.archived === true) return false;
+  return proposal.active !== false;
+}
+
+function mountProposalShell() {
+  const template = document.getElementById("proposal-template");
+  if (!template) {
+    throw new Error("Proposal template failed to load.");
+  }
+  document.body.innerHTML = template.innerHTML;
+}
+
+const INQUIRY_FORM_URL =
+  "https://ECCreativeStudio.pixieset.com/contact-form/cf_hIrJTaFM5WDJJ8MO0uQUgxW0z9Fq";
+
+function showLanding() {
+  const template = document.getElementById("landing-template");
+  document.title = "EC Creative Studios | Wedding Photography and Film";
+  if (template) {
+    document.body.innerHTML = template.innerHTML;
+    return;
+  }
+
+  document.body.innerHTML = `
+    <main class="missing-proposal" id="site-landing">
+      <div>
+        <p class="eyebrow">EC Creative Studios</p>
+        <h1>Wedding photography and film.</h1>
+        <p>Warm, honest photographs of the people and moments that make a wedding feel like yours. Film is there if you want to hear the vows, laughter, and celebration again.</p>
+        <a class="button button-primary" href="${INQUIRY_FORM_URL}" target="_blank" rel="noopener">Request a Quote</a>
+      </div>
+    </main>
+  `;
 }
 
 function loadClientProposal(slug) {
@@ -39,17 +77,19 @@ function loadClientProposal(slug) {
 }
 
 function showNotFound(slug) {
-  document.title = "Wedding Proposal | Emma Cast Creative";
+  document.title = "Proposal Unavailable | EC Creative Studios";
   document.body.innerHTML = `
     <main class="missing-proposal">
       <div>
-        <p class="eyebrow">Private Wedding Proposal</p>
-        <h1>We couldn't find this proposal.</h1>
-        <p>The link <strong>/${slug}</strong> may be incomplete or no longer active.</p>
-        <a class="button button-primary" href="mailto:hello@eccreativestudios.com">Contact Emma Cast Creative</a>
+        <p class="eyebrow">EC Creative Studios</p>
+        <h1>This proposal is unavailable.</h1>
+        <p>The link <strong id="missing-slug"></strong> may be incomplete or no longer active. If you would like wedding photography or film for your day, you can request a quote.</p>
+        <a class="button button-primary" href="${INQUIRY_FORM_URL}" target="_blank" rel="noopener">Request a Quote</a>
       </div>
     </main>
   `;
+  const slugEl = document.getElementById("missing-slug");
+  if (slugEl) slugEl.textContent = `/${slug}`;
 }
 
 function setText(id, value) {
@@ -326,6 +366,17 @@ function initializeProposal(clientData) {
 
 const slug = getClientSlug();
 
-loadClientProposal(slug)
-  .then(initializeProposal)
-  .catch(() => showNotFound(slug));
+if (!slug) {
+  showLanding();
+} else {
+  loadClientProposal(slug)
+    .then((clientData) => {
+      if (!isProposalActive(clientData)) {
+        showNotFound(slug);
+        return;
+      }
+      mountProposalShell();
+      initializeProposal(clientData);
+    })
+    .catch(() => showNotFound(slug));
+}
