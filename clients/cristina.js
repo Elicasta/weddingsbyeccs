@@ -9,9 +9,7 @@ window.CLIENT_PROPOSAL = {
     date: "November 12, 2027",
     venue: "St. Augustine Catholic Church",
     location: "Coral Gables, Florida",
-    guestCount: "75–150 guests",
-    email: "Cristina.Lopez0526@gmail.com",
-    instagram: "@cristylopez_"
+    guestCount: "75–150 guests"
   },
 
   heroIntro:

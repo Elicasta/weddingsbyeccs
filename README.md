@@ -46,6 +46,7 @@ A client file controls:
 - recommended photography collection
 - recommended film add-on
 - whether the proposal is active
+- `filmFirst: true` when film is the main collection and photography is the optional add-on
 
 ## Creating a new client
 
@@ -53,7 +54,8 @@ A client file controls:
 2. Rename the copy to the desired URL slug, for example `clients/taylor.js`.
 3. Update the client data and recommendation.
 4. Leave `active: true` in the file, or omit the flag.
-5. Push the file.
+5. For a film first proposal, set `filmFirst: true` and supply standalone film prices plus photography add-on prices in the client file.
+6. Push the file.
 
 The new proposal is then available at `/taylor` without creating another website or repository.
 

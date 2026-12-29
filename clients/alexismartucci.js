@@ -9,9 +9,7 @@ window.CLIENT_PROPOSAL = {
     date: "February 27, 2027",
     venue: "Alvarez Farms",
     location: "Miami Redland, Florida",
-    guestCount: "75–150 guests",
-    email: "Amartucci22@gmail.com",
-    instagram: "@alexismartucci"
+    guestCount: "75–150 guests"
   },
 
   pageCopy: {

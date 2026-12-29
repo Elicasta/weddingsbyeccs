@@ -9,9 +9,7 @@ window.CLIENT_PROPOSAL = {
     date: "November 19, 2026",
     venue: "Miami-Dade Courthouse + Dinner at San Lorenzo",
     location: "Miami, Florida",
-    guestCount: "Under 25 guests",
-    email: "Sianarodriguez@live.com",
-    instagram: "Xosiana"
+    guestCount: "Under 25 guests"
   },
 
   pageCopy: {

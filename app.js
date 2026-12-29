@@ -48,7 +48,7 @@ function showLanding() {
       <div>
         <p class="eyebrow">EC Creative Studios</p>
         <h1>Wedding photography and film.</h1>
-        <p>Warm, honest photographs of the people and moments that make a wedding feel like yours. Film is there if you want to hear the vows, laughter, and celebration again.</p>
+        <p>Warm, honest photographs of the people and moments that make a wedding feel like yours. Film is there if you want to hear the vows, laughter, and the day again.</p>
         <a class="button button-primary" href="${INQUIRY_FORM_URL}" target="_blank" rel="noopener">Request a Quote</a>
       </div>
     </main>
@@ -203,7 +203,12 @@ function initializeProposal(clientData) {
   setText("wedding-date", proposal.client.date);
   setText("ribbon-date", proposal.client.date);
   setText("venue", proposal.client.venue);
-  setText("location", proposal.client.location);
+  if (proposal.client.location) {
+    setText("location", proposal.client.location);
+  } else {
+    const locationEl = byId("location");
+    if (locationEl) locationEl.remove();
+  }
   setText("guest-count", proposal.client.guestCount);
   setText("hero-intro", copy.heroIntro || proposal.heroIntro);
   setText("footer-client", `${proposal.client.fullName} · Private Wedding Proposal`);
@@ -249,6 +254,60 @@ function initializeProposal(clientData) {
     filmSection.hidden = true;
   }
 
+  if (proposal.filmFirst) {
+    const photographySection = byId("photography");
+    if (filmSection && photographySection && photographySection.parentNode) {
+      photographySection.parentNode.insertBefore(filmSection, photographySection);
+    }
+
+    const navLinks = document.querySelector(".nav-links");
+    const photographyNav = document.querySelector('.nav-links a[href="#photography"]');
+    const filmNav = document.querySelector('.nav-links a[href="#film"]');
+    if (navLinks && photographyNav && filmNav) {
+      filmNav.textContent = "Film";
+      photographyNav.textContent = "Photography Add On";
+      navLinks.insertBefore(filmNav, photographyNav);
+    }
+
+    const exploreLink = document.querySelector('.hero-actions a.button');
+    if (exploreLink) exploreLink.setAttribute("href", "#film");
+
+    setNodeText(".image-caption span:first-child", "Film · Ceremony · Reception · Audio");
+    setNodeText(
+      ".experience-heading > p",
+      "By the time the wedding arrives, film should already feel handled."
+    );
+    setNodeText(
+      ".steps .step:first-child p",
+      "Use this page to understand the film collections, optional photography, and our recommendation for your day."
+    );
+    setNodeText(
+      ".steps .step:nth-child(2) p",
+      "Open your official quote, select your film collection, add photography if desired, and review the final investment there."
+    );
+
+    const handoffSteps = document.querySelectorAll(".quote-handoff > div strong");
+    if (handoffSteps.length >= 3) {
+      handoffSteps[0].textContent = "Choose film";
+      handoffSteps[1].textContent = "Add photography if you want it";
+      handoffSteps[2].textContent = "Review your final investment";
+    }
+
+    const faq = document.querySelectorAll(".faq-list > details");
+    if (faq.length >= 4) {
+      faq[1].querySelector("summary").textContent = "Can we book film without photography?";
+      faq[1].querySelector("p").textContent =
+        "Yes. Film is the base collection. Photography is a separate add on and is completely optional.";
+      faq[2].querySelector("summary").textContent =
+        "Can our photography coverage be shorter than our film coverage?";
+      faq[2].querySelector("p").textContent =
+        "Yes. Some couples want film from the ceremony through the reception while photography begins later. We can position the photography hours where they matter most.";
+      faq[3].querySelector("summary").textContent = "Where do we make our final selections?";
+      faq[3].querySelector("p").textContent =
+        "Your official Pixieset quote is the source of truth for your final film collection, photography add ons, and investment. This proposal is designed to help you understand the options before you choose.";
+    }
+  }
+
   if (proposal.photographyOnly) {
     if (filmSection) filmSection.hidden = true;
 
@@ -256,7 +315,7 @@ function initializeProposal(clientData) {
       link.hidden = true;
     });
 
-    setNodeText(".image-caption span:first-child", "Family · Editorial · Candid · Celebration");
+    setNodeText(".image-caption span:first-child", "Family · Editorial · Candid · Reception");
     setNodeText(".experience-heading > p", "When the wedding day arrives, you should feel confident that the photographs are taken care of.");
     setNodeText(".steps .step:first-child p", "Explore the photography options and our recommendation for your ceremony and reception.");
 
