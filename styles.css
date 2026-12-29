@@ -1052,6 +1052,46 @@ footer {
   }
 }
 
+.studio-landing {
+  min-height: 100vh;
+  background: var(--paper);
+}
+
+.studio-landing-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(280px, .8fr);
+  gap: clamp(2.5rem, 7vw, 6rem);
+  align-items: center;
+  padding-block: clamp(3.5rem, 8vw, 6.5rem);
+}
+
+.studio-landing-copy h1 {
+  margin: 0 0 1.2rem;
+  max-width: 12ch;
+  font: 600 clamp(3.4rem, 8vw, 6.4rem)/.9 var(--serif);
+  letter-spacing: -.05em;
+}
+
+.studio-landing-copy h1 em {
+  display: block;
+  color: var(--caramel);
+  font-style: italic;
+  font-weight: 500;
+}
+
+.studio-landing-copy p:not(.eyebrow) {
+  max-width: 38rem;
+  margin: 0 0 1.8rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.studio-landing-photo img {
+  width: 100%;
+  min-height: 420px;
+  object-fit: cover;
+}
+
 .missing-proposal {
   min-height: 100vh;
   display: grid;
@@ -1493,6 +1533,21 @@ footer .footer-inner {
 
   .nav-links a {
     font-size: .56rem;
+  }
+
+  .studio-landing-main {
+    grid-template-columns: 1fr;
+    padding-block: 2.4rem 2.8rem;
+  }
+
+  .studio-landing-copy h1 {
+    max-width: none;
+    font-size: clamp(3rem, 15vw, 3.9rem);
+  }
+
+  .studio-landing-photo img {
+    min-height: 260px;
+    height: 78vw;
   }
 
   .hero {

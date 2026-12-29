@@ -32,15 +32,24 @@ function mountProposalShell() {
   document.body.innerHTML = template.innerHTML;
 }
 
+const INQUIRY_FORM_URL =
+  "https://ECCreativeStudio.pixieset.com/contact-form/cf_hIrJTaFM5WDJJ8MO0uQUgxW0z9Fq";
+
 function showLanding() {
-  document.title = "EC Creative Studios | Private Wedding Proposals";
+  const template = document.getElementById("landing-template");
+  document.title = "EC Creative Studios | Wedding Photography and Film";
+  if (template) {
+    document.body.innerHTML = template.innerHTML;
+    return;
+  }
+
   document.body.innerHTML = `
     <main class="missing-proposal" id="site-landing">
       <div>
         <p class="eyebrow">EC Creative Studios</p>
-        <h1>Private wedding proposals.</h1>
-        <p>This site hosts private proposal pages for booked conversations. Open the personal link you were sent, or contact the studio if you need help finding yours.</p>
-        <a class="button button-primary" href="mailto:hello@eccreativestudios.com">Contact Emma Cast Creative</a>
+        <h1>Wedding photography and film.</h1>
+        <p>Warm, honest photographs of the people and moments that make a wedding feel like yours. Film is there if you want to hear the vows, laughter, and celebration again.</p>
+        <a class="button button-primary" href="${INQUIRY_FORM_URL}" target="_blank" rel="noopener">Request a Quote</a>
       </div>
     </main>
   `;
@@ -68,17 +77,19 @@ function loadClientProposal(slug) {
 }
 
 function showNotFound(slug) {
-  document.title = "Wedding Proposal | Emma Cast Creative";
+  document.title = "Proposal Unavailable | EC Creative Studios";
   document.body.innerHTML = `
     <main class="missing-proposal">
       <div>
-        <p class="eyebrow">Private Wedding Proposal</p>
-        <h1>We couldn't find this proposal.</h1>
-        <p>The link <strong>/${slug}</strong> may be incomplete or no longer active.</p>
-        <a class="button button-primary" href="mailto:hello@eccreativestudios.com">Contact Emma Cast Creative</a>
+        <p class="eyebrow">EC Creative Studios</p>
+        <h1>This proposal is unavailable.</h1>
+        <p>The link <strong id="missing-slug"></strong> may be incomplete or no longer active. If you would like wedding photography or film for your day, you can request a quote.</p>
+        <a class="button button-primary" href="${INQUIRY_FORM_URL}" target="_blank" rel="noopener">Request a Quote</a>
       </div>
     </main>
   `;
+  const slugEl = document.getElementById("missing-slug");
+  if (slugEl) slugEl.textContent = `/${slug}`;
 }
 
 function setText(id, value) {

@@ -15,7 +15,9 @@ With the custom domain connected in Vercel, those become:
 - `weddingsbyeccs.eccreativestudios.com/cristina`
 - `weddingsbyeccs.eccreativestudios.com/taylor`
 
-The site root (`/`) is a neutral EC Creative Studios landing page. It does not open any client's proposal.
+The site root (`/`) is a general EC Creative Studios weddings landing page. It introduces wedding photography and film and links to the studio inquiry form. It does not open any client's proposal and it does not show package prices.
+
+Unknown or archived proposal URLs show a friendly unavailable page with the same Request a Quote button.
 
 The shared design and pricing live once. Client-specific content is loaded from the URL slug.
 
@@ -64,7 +66,7 @@ Keep the client file in the repository. To take a proposal offline after the wed
 
 The next deploy will:
 
-- show the existing unavailable-proposal page at `/<slug>`
+- show the unavailable-proposal page at `/<slug>`, with a Request a Quote button and no client details
 - stop publishing that client's file, including email, phone, Instagram, and quote links
 
 `archived: true` is treated the same way as `active: false`. Reactivate a proposal by setting `active: true` and removing `archived`.
