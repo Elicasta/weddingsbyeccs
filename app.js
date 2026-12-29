@@ -48,7 +48,7 @@ function showLanding() {
       <div>
         <p class="eyebrow">EC Creative Studios</p>
         <h1>Wedding photography and film.</h1>
-        <p>Warm, honest photographs of the people and moments that make a wedding feel like yours. Film is there if you want to hear the vows, laughter, and celebration again.</p>
+        <p>Warm, honest photographs of the people and moments that make a wedding feel like yours. Film is there if you want to hear the vows, laughter, and the day again.</p>
         <a class="button button-primary" href="${INQUIRY_FORM_URL}" target="_blank" rel="noopener">Request a Quote</a>
       </div>
     </main>
@@ -302,6 +302,9 @@ function initializeProposal(clientData) {
         "Can our photography coverage be shorter than our film coverage?";
       faq[2].querySelector("p").textContent =
         "Yes. Some couples want film from the ceremony through the reception while photography begins later. We can position the photography hours where they matter most.";
+      faq[3].querySelector("summary").textContent = "Where do we make our final selections?";
+      faq[3].querySelector("p").textContent =
+        "Your official Pixieset quote is the source of truth for your final film collection, photography add ons, and investment. This proposal is designed to help you understand the options before you choose.";
     }
   }
 

@@ -27,7 +27,7 @@ window.CLIENT_PROPOSAL = {
     filmEyebrow: "Optional Cinematic Film",
     filmTitle: "Add film only if you want it.",
     filmIntro:
-      "You asked for photography. Film is optional, and you can add it in your quote if you want the vows and the room preserved in motion as well.",
+      "You asked for photography. Film is optional, and you can add it in your quote if you'd love to relive your vows and the whole day on film too.",
     reserveEyebrow: "Your Official Quote",
     reserveTitle: "Ready to choose?",
     reserveCopy:

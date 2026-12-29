@@ -126,11 +126,11 @@ window.CLIENT_PROPOSAL = {
       priceDisplay: "+ $6,750.00",
       tone: "Extended + Complete",
       description:
-        "For weddings that deserve room from the earliest preparations through the final celebration. The Legacy Collection is built for long timelines, multiple locations, and couples who want a fuller archive of the people, details, and transitions that shaped the day.",
+        "For weddings that deserve room from the earliest preparations through the final reception. The Legacy Collection is built for long timelines, multiple locations, and couples who want a fuller archive of the people, details, and transitions that shaped the day.",
       idealFor: [
         "12-hour wedding timelines",
         "Multiple locations, travel time, or extended preparations",
-        "Coverage that continues through the final celebration"
+        "Coverage that continues through the final reception"
       ],
       includes: [
         "12 hours of continuous wedding-day photography",
@@ -155,11 +155,11 @@ window.CLIENT_PROPOSAL = {
       priceDisplay: "$3,000.00",
       tone: "Emotional + Cinematic",
       description:
-        "A balanced film add-on designed to preserve the movement, voices, and emotion of the day alongside your photographs.",
+        "A balanced film collection designed to preserve the movement, voices, and emotion of your wedding day.",
       includes: [
         "8 hours of wedding cinematography",
         "1 cinematographer",
-        "5–7 minute cinematic highlight film",
+        "5 to 7 minute cinematic highlight film",
         "Full ceremony film",
         "Professional audio for ceremony, vows, and toasts",
         "Drone cinematography when weather, venue, and regulations permit",
@@ -180,11 +180,11 @@ window.CLIENT_PROPOSAL = {
       includes: [
         "10 hours of wedding cinematography",
         "2 cinematographers",
-        "8–10 minute cinematic wedding film",
+        "8 to 10 minute cinematic wedding film",
         "Full ceremony + toast films",
         "Professional multi-source audio",
         "Drone cinematography when permitted",
-        "60–90 second social teaser",
+        "60 to 90 second social teaser",
         "Priority film editing",
         "Online cinematic film delivery"
       ]
@@ -198,11 +198,11 @@ window.CLIENT_PROPOSAL = {
       priceDisplay: "$5,000.00",
       tone: "The Full Film Experience",
       description:
-        "Our most complete film add-on, built for long wedding days and couples who want the deepest moving record of the celebration from preparations through the final moments.",
+        "Our most complete film collection, built for long wedding days and couples who want the deepest moving record of the day from preparations through the final moments.",
       includes: [
         "12 hours of wedding cinematography",
         "2 cinematographers",
-        "10–12 minute cinematic wedding film",
+        "10 to 12 minute cinematic wedding film",
         "Full ceremony + speeches + formal reception moments",
         "Professional multi-source audio throughout the day",
         "Drone cinematography when permitted",
